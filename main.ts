@@ -12,6 +12,15 @@ const data: unknown = JSON.parse(raw);
 if (typeof data !== "object" || data === null || Array.isArray(data)) {
   throw new Error("POST.json must be a JSON object");
 }
+const url: unknown = (data as Record<string, unknown>).url;
+if (typeof url !== "string") {
+  throw new Error("POST.json: 'url' must be a string");
+}
+if (!/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+$/.test(url)) {
+  throw new Error(
+    `POST.json: 'url' must be an X status URL like https://x.com/<handle>/status/<id>, got: ${url}`,
+  );
+}
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "POST.json"), JSON.stringify(data) + "\n", "utf8");
 console.log(`copied ${src} -> ${join(outDir, "POST.json")}`);
