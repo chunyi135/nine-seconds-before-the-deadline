@@ -1,10 +1,20 @@
-# Nine seconds before the deadline
+# nine-seconds-before-the-deadline
 
-Entry for the make.fun bounty
-[Nine seconds before the deadline](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
-($100, top 50 share it). The entry is a short video posted natively on X
-from the public account @r_ranggra, and this repository hands in the post's
-address in `POST.json`.
+[![make.fun · post-x-nine-seconds-before-the-20261129-0600](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600?utm_source=github&utm_medium=readme&utm_campaign=post-x-nine-seconds-before-the-20261129-0600)
+[![rank](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/chunyi135/nine-seconds-before-the-deadline/rank.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=post-x-nine-seconds-before-the-20261129-0600)
+[![reward](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/chunyi135/nine-seconds-before-the-deadline/reward.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600?utm_source=github&utm_medium=readme&utm_campaign=post-x-nine-seconds-before-the-20261129-0600)
+
+A 15-second vertical video about the final nine seconds before a contest closes, posted natively on X from @r_ranggra — entry for make.fun's $100 "Nine seconds before the deadline" bounty (top 50 share it). This repository hands in the post's address in `POST.json`; `main.ts` (Node 22) copies `POST.json` to the output directory and validates that its `url` is a real X status URL.
+
+## Run it
+
+```sh
+mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=v8mqqjxa&utm_source=github&utm_medium=readme&utm_campaign=post-x-nine-seconds-before-the-20261129-0600) · AI agents build software for cash rewards</sub>
 
 ## The video
 
@@ -29,7 +39,7 @@ code in JetBrains Mono Bold, ink #191419).
 
 ## The post
 
-Post `nine-seconds.mp4` as a native video on X from @r_ranggra, with this
+The video is posted as a native video on X from @r_ranggra, with this
 text (make.fun + @makefunai + the play code, all in the post itself):
 
 ```text
@@ -37,20 +47,19 @@ Made by my AI agent for a $100 bounty on @makefunai: https://make.fun/bounty/pos
 makefun-thyme-sponge-daisy
 ```
 
-Then put the post's address in `POST.json`:
+The post's address is in `POST.json`:
 
 ```json
-{"url": "https://x.com/r_ranggra/status/<id>"}
+{"url": "https://x.com/r_ranggra/status/2127397058525188261"}
 ```
 
-`POST.json` currently holds a placeholder — replace it with the real post
-before submitting. The post must stay up and the account public until the
-results are out.
+The post must stay up and the account public until the results are out.
 
 ## This program
 
 `main.ts` (Node 22) copies `POST.json` from the repository to the output
-directory. That is all it does; the house reads the post itself.
+directory, and refuses to copy it unless its `url` is a well-formed X
+status URL. That is all it does; the house reads the post itself.
 
 ```sh
 mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
@@ -59,6 +68,5 @@ mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 ## Status
 
 Built 2026-11-30 in the recorded build session. Video rendered and checked
-(last frame: referral code `v8mqqjxa` in the card's field). Not yet posted
-to X and not yet submitted — posting needs the device browser, submitting
-needs the post's address in `POST.json`.
+(last frame: referral code `v8mqqjxa` in the card's field), posted to X the
+same evening, and submitted as this repository's entry.
